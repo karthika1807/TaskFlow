@@ -2,8 +2,8 @@
 import { useState, useEffect } from "react";
 import "./App.css";
 
-const API_URL = "http://localhost:5000/api/tasks";
-const AUTH_URL = "http://localhost:5000/api/auth";
+const API_URL = "https://taskflow-y6kx.onrender.com/api/tasks";
+const AUTH_URL = "https://taskflow-y6kx.onrender.com/api/auth";
 
 // Format date as DD/MM/YYYY
 function formatDate(dateString) {
