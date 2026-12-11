@@ -2,8 +2,8 @@
 import { useState, useEffect } from "react";
 import "./App.css";
 
-const API_URL = "https://taskflow-y6kx.onrender.com/api/tasks";
-const AUTH_URL = "https://taskflow-y6kx.onrender.com/api/auth";
+const API_URL = "http://localhost:5000/api/tasks";
+const AUTH_URL = "http://localhost:5000/api/auth";
 
 // Format date as DD/MM/YYYY
 function formatDate(dateString) {
@@ -128,6 +128,7 @@ function App() {
     Authorization: `Bearer ${token}`,
   });
 
+  
   // Login or Register
   const handleAuth = async (e) => {
     e.preventDefault();
@@ -154,15 +155,28 @@ function App() {
         return;
       }
 
+      // After successful registration, go back to Login
+      if (isRegister) {
+        alert("Registration successful! Please login.");
+        setIsRegister(false);
+        setName("");
+        setEmail("");
+        setPassword("");
+        return;
+      }
+
+      // Save login details only after successful Login
       localStorage.setItem("taskflow_token", data.token);
       localStorage.setItem("taskflow_user", JSON.stringify(data.user));
 
       setToken(data.token);
       setUser(data.user);
+
     } catch (error) {
       alert("Unable to connect to the backend.");
     }
   };
+
 
   // Logout
   const logout = () => {
